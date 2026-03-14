@@ -1,0 +1,613 @@
+Let's make a game!
+
+
+ name:Pie Clicker
+
+
+ 
+Resources
+
+
+ *pie
+
+
+   name:Pie
+
+
+   desc:A delicious pie.
+
+
+ 
+Upgrades
+
+
+ *applePieRecipe
+
+
+   name:Apple pie recipe
+
+
+   desc:Unlocks the ability to make apple pies!
+
+
+ 
+ *cherryPieRecipe
+
+
+   name:Cherry pie recipe
+
+
+   desc:Boy, you'll never guess!
+
+
+ 
+Buildings
+
+
+ *brownCow
+
+
+   name:Brown cow
+
+
+   desc:A big friendly cow that generates 1 milk per second.
+
+
+   cost:20 coins
+
+
+   on tick:give 1 milk
+
+
+ 
+CSS
+
+
+ #game
+
+
+ {
+
+
+   background:cornflowerblue;
+
+
+   font-family:"Times New Roman",Times,serif;
+
+
+   color:black;
+
+
+ }
+
+
+ 
+CSS
+
+
+ .thing
+
+
+ {
+
+
+   border-radius:8px;
+
+
+   background:rgba(255,255,255,0.5);
+
+
+ }
+
+
+ 
+CSS
+
+
+ .thing-icon,.particle
+
+
+ {
+
+
+   width:64px;
+
+
+   height:64px;
+
+
+ }
+
+
+ 
+CSS
+
+
+ #game.filtersOn .thing.cantAfford.notOwned
+
+
+ {
+
+
+   filter:blur(3px);
+
+
+ }
+
+
+ 
+CSS
+
+
+ .thing
+
+
+ {
+
+
+   text-shadow:1px 1px 0 red;
+
+
+ }
+
+
+ 
+Layout
+
+
+ *resources
+
+
+   contains:Resources
+
+
+   header:These are your resources.
+
+
+ *buildings
+
+
+   contains:Buildings
+
+
+   header:These are things you can build.
+
+
+   tooltip origin:left
+
+
+ *unlockables
+
+
+   contains:Upgrades, Achievements
+
+
+   names:hide
+
+
+ 
+*main
+
+
+ contains:res, buttons
+
+
+ *res
+
+
+   contains:Resources
+
+
+   class:fullWidth
+
+
+ *buttons
+
+
+   contains:Buttons
+
+
+*store
+
+
+ contains:buildings, upgrades
+
+
+ *buildings
+
+
+   contains:BulkDisplay, Buildings
+
+
+   header:Buildings
+
+
+   tooltip origin:left
+
+
+ *upgrades
+
+
+   contains:Upgrades
+
+
+   header:Upgrades
+
+
+   costs:hide
+
+
+   names:hide
+
+
+ 
+Layout
+
+
+ use default
+
+
+ *achievs
+
+
+   in:main
+
+
+   contains:Achievements
+
+
+ 
+req:enemyHP<enemyMaxHP*0.1
+
+
+req:have finishAbility
+
+
+ 
+*scratchNose
+
+
+ name:Scratch nose
+
+
+ desc:Click this to scratch your nose. Grants 1 satisfaction per click.
+
+
+ on click:yield 1 satisfaction
+
+
+ 
+*fuel
+
+
+ name:Fuel
+
+
+ desc:This is fuel for your rocket. You can't visit planets if you don't have enough fuel!
+
+
+ 
+*cheesecakeFactory
+
+
+ name:Cheesecake factory
+
+
+ desc:Combines the magic of cheese with the wonders of cake to produce 3 cheesecakes per second.
+
+
+ on tick:yield 3 cheesecakes
+
+
+ cost:100 money
+
+
+ 
+*kungfuTraining
+
+
+ name:Kung-fu training
+
+
+ desc:Everybody's doing it!
+
+
+ passive:multiply yield of attackButton by 2
+
+
+ cost:3 trainingPoints
+
+
+ 
+*10clicks
+
+
+ name:Wowie! Ten whole clicks!
+
+
+ desc:You've clicked the big red button 10 times. Well done. Well done indeed.
+
+
+ req:10 bigButton:clicks
+
+
+ 
+*sword
+
+
+ name:A sword
+
+
+ desc:A very generic sword. +3 attack.
+
+
+ passive:grant 3 attack
+
+
+ 
+*luckyGnome
+
+
+ name:Lucky gnome
+
+
+ on click:yield (random(10,100)) gold
+
+
+ movement:anywhere fade bounce moveRandom
+
+
+ frequency:120
+
+
+ 
+on click:yield 1 chocolate
+
+
+ 
+on click:
+
+
+ yield 1 chocolate
+
+
+ if (have magicChocolateUpgrade) yield 3 cocoaSparkles
+
+
+ if (chance(0.1%) yield rareCocoaPod
+
+
+end
+
+
+ 
+passive:yield 3 beans
+
+
+passive:multiply yield of beans by 1.1
+
+
+ 
+on explore:
+
+
+ log You explore [n:this]!
+
+
+ gain 1 landsExplored
+
+
+end
+
+
+ 
+on click:
+
+
+ do explore with jungleLand
+
+
+end
+
+
+ 
+on click:if (someResource>=50) yield someUpgrade
+
+
+ 
+on click:
+
+
+ if (someResource>=50)
+
+
+   yield someUpgrade
+
+
+ else if (have someAchievement and someResource>=25)
+
+
+   lose 25 someResource
+
+
+ else
+
+
+   yield 5 someResource
+
+
+ end
+
+
+end
+
+
+ 
+$goldToFind=random(3,10)
+
+
+if (have extraLootUpgrade) $goldToFind=$goldToFind+random(1,5)
+
+
+if (level>=50) $goldToFind=$goldToFind*3
+
+
+yield $goldToFind gold
+
+
+ 
+*countButton
+
+
+ on click:
+
+
+   $total=0
+
+
+   do count with tag:countable
+
+
+   log There are [$total] countables.
+
+
+ end
+
+
+*aThing
+
+
+ tag:countable
+
+
+ on count:$total=$total+1
+
+
+*anotherThing
+
+
+ tag:countable
+
+
+ on count:$total=$total+1
+
+
+ 
+Upgrades
+
+
+ *TEMPLATE
+
+
+   desc:You get 3 times more ice cream per click!
+
+
+   passive:multiply yield of makeIceCreamButton by 3
+
+
+ 
+ *scooper
+
+
+   name:Ice cream scooper
+
+
+   //this will have the description and effects provided by the template
+
+
+ 
+ *icebox
+
+
+   name:Ice box
+
+
+   //this will also have the description and effects provided by the template
+
+
+ 
+ *sprinkles
+
+
+   name:Sprinkles
+
+
+   desc:The dutch eat this on toast for some reason! Also, you get 3 times more ice cream per click.
+
+
+   //this will have the effects of the template, but use its own description
+
+
+ 
+Includes
+
+
+ *include multiplyBy3 %value : %value*3
+
+
+ 
+log 11 times 3 is [[i:multiplyBy3 %value="11"]].
+
+
+ on click:gain [i:multiplyBy3 %value="20"] gold
+
+
+ 
+Includes
+
+
+*include food %id %name %flavor="alright"
+
+
+ *food[%id]
+
+
+   name:[%name]
+
+
+   desc:This [%name] is [%flavor].
+
+
+ 
+Upgrades
+
+
+ [include food %id="apple" %name="Apple"]
+
+
+ [include food %id="banana" %name="Banana" %flavor="sweet"]
+
+
+ [include food %id="burger" %name="Burger" %flavor="delicious"]
+
+
+ 
+Upgrades
+
+
+ *foodapple
+
+
+   name:Apple
+
+
+   desc:This Apple is alright.
+
+
+ *foodbanana
+
+
+   name:Banana
+
+
+   desc:This Banana is sweet.
+
+
+ *foodburger
+
+
+   name:Burger
+
+
+   desc:This Burger is delicious.
+
